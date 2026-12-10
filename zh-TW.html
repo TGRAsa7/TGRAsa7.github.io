@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChenAxic — 一台手機，刷另一台手機</title>
+<meta name="description" content="基於 OTG 的 Android 線刷工具，支援小米、OPPO、realme、OnePlus。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top">ChenAxic</a>
+  <nav class="site-nav">
+    <a href="#flash">刷機</a>
+    <a href="#tools">工具</a>
+    <a href="#install">安裝</a>
+  </nav>
+  <details class="lang">
+    <summary><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.9" ry="6.4"/><path d="M1.6 8h12.8"/></svg><span>繁體中文（台灣）</span></summary>
+    <div class="lang-menu">
+      <a href="index.html">简体中文</a>
+      <a href="zh-TW.html" aria-current="true">繁體中文（台灣）</a>
+      <a href="zh-HK.html">繁體中文（香港）</a>
+      <a href="en.html">English</a>
+    </div>
+  </details>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow reveal">Android · 線刷工具</p>
+    <h1 class="reveal">一台手機，刷另一台手機</h1>
+    <p class="lede reveal">
+      一條 OTG 線接上被刷的裝置就能開始，不需要電腦，也不需要命令列視窗。
+    </p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-solid" href="#install">取得安裝包</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section" id="flash">
+    <div class="section-head">
+      <p class="eyebrow reveal">刷機</p>
+      <h2 class="reveal">六條刷機路徑</h2>
+    </div>
+    <table class="table flash-table reveal">
+      <thead>
+        <tr>
+          <th>方式</th>
+          <th>適用機型</th>
+          <th>裝置狀態</th>
+          <th>能做什麼</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>高通 QDL</th>
+          <td data-col="適用機型">驍龍平台，可進入 9008 的機型</td>
+          <td data-col="裝置狀態">黑磚、無法開機</td>
+          <td data-col="能做什麼">寫入整機韌體，支援 LUN 0–5 與分區跳過，persist 受保護</td>
+        </tr>
+        <tr>
+          <th>歐加真線刷</th>
+          <td data-col="適用機型">OPPO / realme / OnePlus</td>
+          <td data-col="裝置狀態">Fastboot / FastbootD</td>
+          <td data-col="能做什麼">A/B 槽位自動切換，雙廣偵測，中斷自動重試</td>
+        </tr>
+        <tr>
+          <th>小米線刷</th>
+          <td data-col="適用機型">小米 / Redmi / POCO</td>
+          <td data-col="裝置狀態">Fastboot</td>
+          <td data-col="能做什麼">辨識官方線刷包目錄，依腳本執行並即時輸出</td>
+        </tr>
+        <tr>
+          <th>分區刷寫</th>
+          <td data-col="適用機型">通用</td>
+          <td data-col="裝置狀態">Fastboot</td>
+          <td data-col="能做什麼">單獨刷寫 boot、dtbo、init_boot、recovery 等分區</td>
+        </tr>
+        <tr>
+          <th>ADB Sideload</th>
+          <td data-col="適用機型">通用</td>
+          <td data-col="裝置狀態">Recovery</td>
+          <td data-col="能做什麼">推送卡刷包，支援整包與 AnyKernel3</td>
+        </tr>
+        <tr>
+          <th>KernelSU</th>
+          <td data-col="適用機型">通用</td>
+          <td data-col="裝置狀態">Fastboot</td>
+          <td data-col="能做什麼">選擇 init_boot 或 boot，自動修補並刷回</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section" id="tools">
+    <div class="section-head">
+      <p class="eyebrow reveal">工具</p>
+      <h2 class="reveal">刷機之外還能做</h2>
+    </div>
+    <div class="grid reveal">
+
+      <article class="card">
+        <h3>裝置</h3>
+        <ul class="list">
+          <li><span>ADB</span><span class="val">常用指令與無線偵錯</span></li>
+          <li><span>Fastboot</span><span class="val">分區讀寫與重新啟動</span></li>
+          <li><span>應用程式管理</span><span class="val">安裝、解除安裝、匯出</span></li>
+          <li><span>檔案管理</span><span class="val">瀏覽與傳輸</span></li>
+          <li><span>小米解鎖</span><span class="val">官方 Bootloader 解鎖</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>終端機</h3>
+        <ul class="list">
+          <li><span>Shell</span><span class="val">內建 bash</span></li>
+          <li><span>映像檔工具</span><span class="val">simg2img、img2simg、lpmake、lpunpack</span></li>
+          <li><span>刷寫工具</span><span class="val">adb、fastboot、qdl、magiskboot</span></li>
+          <li><span>檔案工具</span><span class="val">7z、zstd、sqlite3、payload-dumper</span></li>
+          <li><span>按鍵列</span><span class="val">方向鍵、TAB、CTRL、ALT、翻頁</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>螢幕鏡像</h3>
+        <ul class="list">
+          <li><span>畫面</span><span class="val">即時同步</span></li>
+          <li><span>觸控</span><span class="val">直接操作被鏡像裝置</span></li>
+          <li><span>按鍵</span><span class="val">返回、主畫面、多工、電源、旋轉</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>解包</h3>
+        <ul class="list">
+          <li><span>壓縮檔</span><span class="val">7z / ZIP / RAR / TAR</span></li>
+          <li><span>Zstd</span><span class="val">.zst 單一檔案</span></li>
+          <li><span>Payload</span><span class="val">payload.bin</span></li>
+          <li><span>OTA</span><span class="val">貼上連結線上取得</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section" id="install">
+    <div class="section-head">
+      <p class="eyebrow reveal">安裝</p>
+      <h2 class="reveal">安裝包與版本</h2>
+    </div>
+    <div class="two-col reveal">
+      <div>
+        <table class="table">
+          <tbody>
+            <tr><th>版本</th><td><code data-release="tag">—</code></td></tr>
+            <tr><th>發佈時間</th><td><code data-release="date">—</code></td></tr>
+            <tr><th>安裝包大小</th><td><code data-release="size">—</code></td></tr>
+            <tr><th>下載位址</th><td><a class="text-link" href="https://github.com/TGRAsa7/ChenAxic/releases" target="_blank" rel="noopener">github.com/TGRAsa7/ChenAxic</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="body-text">
+          軟體需要 Root 權限。首次啟動會依序引導完成必要授權：儲存空間用於讀取刷機包，通知、懸浮視窗與背景保留用於確保刷寫過程不被系統中斷。
+        </p>
+        <a class="btn btn-solid btn-download" data-download href="https://github.com/TGRAsa7/ChenAxic/releases/latest" target="_blank" rel="noopener">前往下載</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<section class="contact">
+  <div class="contact-inner">
+    <p class="contact-title">QQ 群</p>
+    <ul class="contact-list">
+      <li><a href="https://qun.qq.com/universal-share/share?ac=1&authKey=NTzhAprRiTWGF%2FAIAfxrg%2BHuBRK2RJAcriaGrBeWN6IVxyD0czAM5zX%2B3xbjAZCg&busi_data=eyJncm91cENvZGUiOiI5NDkyMjc5NDgiLCJ0b2tlbiI6InlPSXNIOWxETjdHaDIxZlRRc2U4ejlmLzBGS1p1cGFMMVoxNy9xRm9ubklLN2c0dm5zSzBML2NINU4wTGo0SUQiLCJ1aW4iOiIzNTAzNzIxNzQzIn0%3D&data=8PBB-Wn1_zB6aL6EdTbIkBYIgaz1zsfltNVk0ozDfgPxdlYZdeWrUDsxRZPS_R6JBJzXO2seoTjZeFoYyJRXsQ&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">949227948</a><a class="contact-site" href="https://www.coolapk.com/u/22366424" target="_blank" rel="noopener">酷安</a><a class="contact-site" href="https://v.douyin.com/MoaLDqJ76T4/" target="_blank" rel="noopener">抖音</a></li>
+      <li><a href="https://qun.qq.com/universal-share/share?ac=1&authKey=bQSO1sUXls4lVRKZIaJ7atwoQdYsRLed9p9%2FoRzm7QI%2Fn4lkFuYt7B7hxHA55Txm&busi_data=eyJncm91cENvZGUiOiI0OTAwMzU0MDIiLCJ0b2tlbiI6ImpKbUN2NVQ1UTVxWm41MmlHWGJXY3paYm5NUEI3QUlxRUJmR25JdTk0ak1nKzJkTmxXa2k3VXpRUjZsOEhvNGMiLCJ1aW4iOiIzNTAzNzIxNzQzIn0%3D&data=R3C0x-BbeQnQzpgIPqwFoV1zfqdV7DUFKXbZo960VpC5AeepueTKFyb91cjiWlAjnQlq9BuGSUnnqIEdVEUJSw&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">490035402</a></li>
+      <li><a href="https://qun.qq.com/universal-share/share?ac=1&authKey=Xr%2BZy3Nty8Rfru5QWc9dWF%2FoPCrKICa7hrrY1u0Eo6ROVl7Q8liFsInnej0rlgh0&busi_data=eyJncm91cENvZGUiOiIxMTMwNDc1MDk3IiwidG9rZW4iOiJGUzJMZmJHMWIrNW4zWEhzaXFoWWNhMGVDVEZFQ3A2YVpKR3ZBQlV0UWRkT0NwdE5sbWNrUXR1d1dwZEluQWVTIiwidWluIjoiMzUwMzcyMTc0MyJ9&data=18AWjaxuOzHMEkudc4JAVIm0Dqe81XweB-8Pj8u_GBpEVPTVdXqReAfHwynn-g4glXTqRn8xSr5APcU2O6jeKQ&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">1130475097</a></li>
+    </ul>
+    <p class="contact-copy">© 2026 ChenAxic 保留所有權利</p>
+  </div>
+</section>
+
+<script src="main.js"></script>
+</body>
+</html>
